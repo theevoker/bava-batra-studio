@@ -1,0 +1,50 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Bava Batra • Courtyard Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233f39;font:14px 'Segoe UI',sans-serif;background:#efeee7;--line:#e2e5de;--green:#176654}
+header,nav,footer,.row,button{display:flex;align-items:center;gap:8px}
+header{height:72px;padding:0 24px;background:white;border-bottom:1px solid var(--line)}
+strong{font: bold 24px Georgia;letter-spacing:-1px}small{color:#687873;font-size:12px}header small{border-left:1px solid #ddd;padding-left:14px;margin-left:8px}
+button,input{font:inherit;color:inherit;background:white;border:1px solid #dce1db;border-radius:9px;padding:9px 11px;min-width:0}
+button{cursor:pointer;font-weight:600;justify-content:center}button:hover,button.active{background:#e4f3eb;border-color:#42967b}button:disabled{opacity:.45}
+main{display:grid;grid-template-columns:1fr 312px;height:calc(100dvh - 72px)}
+aside{background:#fff;overflow:auto;border-left:1px solid var(--line)}
+section{padding:21px;border-bottom:1px solid var(--line)}
+h3{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#687873;margin:0 0 14px}
+h2{font: bold 24px Georgia;margin:0 0 16px}
+#viewport{position:relative;min-width:0;overflow:hidden}canvas{display:block;touch-action:none}
+nav,footer,#hint{position:absolute;left:50%;transform:translateX(-50%);background:white;padding:6px;border-radius:14px;box-shadow:0 4px 18px #253e3414;white-space:nowrap}
+nav{top:20px}nav button,footer button{border:0}footer{bottom:22px}#hint{top:82px;padding:9px 14px;background:#194d40;color:white;pointer-events:none}
+svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 18px}label{font-size:12px;color:#61736c}label input{width:100%;margin-top:5px;color:#183d33;font-size:14px;padding:9px 6px}
+.row>*{flex:1}.person{display:flex;align-items:center;gap:7px;margin:6px 0}.person button{flex:1;justify-content:flex-start}.person input[type=color]{padding:0;width:26px;height:30px;border:none;cursor:pointer}.person input[type=text]{width:105px}
+@media(max-width:760px){main{display:block;height:auto}#viewport{height:54dvh}header{padding:0 8px;height:60px}header small,.wide{display:none}strong{font-size:19px}button{padding:8px}footer{bottom:10px}nav{top:10px}}
+select{font:inherit;border-radius:8px;padding:9px;color:inherit;border:1px solid var(--line);background:white;width:100%;margin:4px 0 12px}
+.row label{min-width:0}
+#guide.active{color:#b21852;background:#fff1f6;border-color:#c11557}
+#tools{padding:14px 20px}#tools small{display:block;margin-top:8px}
+#filename,.entry b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog{border:none;border-radius:18px;color:inherit;padding:24px;width:min(690px,96vw);box-shadow:0 20px 80px #132c3840}
+dialog::backdrop{background:#172c2866}
+dialog .bar,.entry{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.entry{padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+.entry b{flex:1;min-width:100px}
+.entry button{font-size:12px;padding:7px}
+#path{margin:18px 0 6px;overflow-wrap:anywhere;font-weight:600}
+#listing{overflow:auto;max-height:45vh;margin-bottom:14px}
+#naming{width:360px}#titleInput{width:100%;margin-bottom:14px}
+@media(max-width:520px){header strong,header svg{display:none}header{justify-content:center}dialog{padding:15px}}
+</style>
+<header><svg style="width:36px;height:36px;color:#176654" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12Z M2 7v10l10 5 10-5V7M12 12v10M7 10v9M17 10v9"/></svg><strong>Bava Batra</strong><button id=files>▤ Files</button><button id=storeScene style="background:#176654;color:white">Save</button><span id=filename class=wide></span><div style="flex:1"></div><button id=undo>↶ Undo</button><button id=clearAll>Clear</button><button id=reset class=wide>Example</button></header>
+<dialog id=library><div class=bar><h2 style="flex:1;margin:0">My scenes</h2><button id=closeFiles>Close</button></div>
+<div class=bar><button id=saveAs>Save as…</button><button id=folder>＋ Folder</button><button id=blank>New scene</button><button id=download>Export scene</button><button id=upload>Import…</button></div>
+<input hidden id=picker type=file accept=".json">
+<small id=current></small><div id=path></div><div id=listing></div>
+<small>Files are stored in this browser. Export a scene to keep a separate JSON file on your computer. Your working draft saves automatically.</small></dialog>
+<dialog id=naming><form id=nameForm><h2 id=nameHeading></h2><input required maxlength=90 id=titleInput aria-label="Name"><div class=bar><button type=button id=cancelName>Cancel</button><button id=confirmName>Confirm</button></div></form></dialog>
+<main><div id=viewport>
+<nav id=add></nav><div id=hint hidden></div>
+<footer><button id=minus title="Zoom out">−</button><button id=plus title="Zoom in">＋</button><button id=spin>⟳ Spin</button><button id=topView>Top</button><button id=fit>Fit view</button></footer></div>
+<aside><section id=tools><div class=row><button id=move>✥ Move</button><button id=guide>4 אמה line</button></div><small>Left-drag to pan · Right-drag to rotate<br>Scroll to zoom · Click to select<br>Move or Shift-drag to reposition objects</small></section><section id=props></section><section><h3>Owners</h3><div id=people></div><button style="width:100%;margin-top:12px" id=newOwner>＋ Add owner</button></section>
+<section><small>The pink guide marks 4 amot above ground. Changes save in this browser.</small></section></aside></main>
+<script type=importmap>{"imports":{"three":"/three.module.js"}}</script><script type=module src="/editor.js"></script>
